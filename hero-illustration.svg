@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="heroBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="100%" stop-color="#D1FAE5" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="warmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#064E3B" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background decorative shapes -->
+  <circle cx="300" cy="225" r="190" fill="url(#heroBgGrad)" opacity="0.6" />
+  <circle cx="480" cy="90" r="45" fill="#A7F3D0" opacity="0.4" />
+  <circle cx="100" cy="350" r="60" fill="#A7F3D0" opacity="0.4" />
+
+  <!-- Main Food Basket Central Graphic -->
+  <g transform="translate(180, 140)">
+    <!-- Plate / Tray Base -->
+    <ellipse cx="120" cy="180" rx="140" ry="24" fill="#E2E8F0" />
+    <ellipse cx="120" cy="176" rx="130" ry="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+
+    <!-- Basket Body -->
+    <path d="M 40 100 Q 120 120 200 100 L 180 170 Q 120 185 60 170 Z" fill="#D97706" opacity="0.9" />
+    <path d="M 45 105 L 175 165 M 70 105 L 185 155 M 195 105 L 65 165 M 170 105 L 55 155" stroke="#B45309" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Fresh Fruits & Vegetables poking out -->
+    <!-- Apple -->
+    <circle cx="85" cy="85" r="24" fill="#EF4444" />
+    <path d="M 85 61 Q 90 50 96 52" stroke="#78350F" stroke-width="3" stroke-linecap="round" />
+    <path d="M 92 56 Q 102 52 98 62 Z" fill="#22C55E" />
+
+    <!-- Orange -->
+    <circle cx="145" cy="88" r="22" fill="url(#warmGrad)" />
+    <circle cx="148" cy="74" r="3" fill="#D97706" />
+
+    <!-- Broccoli / Green veggies -->
+    <ellipse cx="115" cy="65" rx="20" ry="16" fill="#15803D" />
+    <ellipse cx="100" cy="72" rx="14" ry="12" fill="#16A34A" />
+    <ellipse cx="130" cy="72" rx="14" ry="12" fill="#22C55E" />
+    
+    <!-- Fresh Loaf of Bread -->
+    <path d="M 140 110 Q 190 70 215 115 Q 210 135 155 130 Z" fill="#F59E0B" stroke="#D97706" stroke-width="2" />
+    <line x1="160" y1="95" x2="175" y2="120" stroke="#B45309" stroke-width="2" stroke-linecap="round" />
+    <line x1="180" y1="95" x2="195" y2="120" stroke="#B45309" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Bowl of warm cooked food -->
+    <path d="M 30 130 C 30 160, 95 160, 95 130 Z" fill="#FFFFFF" stroke="#059669" stroke-width="3" />
+    <path d="M 33 130 Q 62 138 92 130" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" />
+    <!-- Steam -->
+    <path d="M 50 115 Q 46 100 52 90" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    <path d="M 65 118 Q 70 102 64 88" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+    <path d="M 78 116 Q 74 103 80 92" stroke="#10B981" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+  </g>
+
+  <!-- Floating Stats Card Left: Meals Saved -->
+  <g transform="translate(45, 110)" filter="url(#cardShadow)">
+    <rect width="180" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+    <rect x="14" y="14" width="46" height="46" rx="10" fill="#ECFDF5" />
+    <!-- Heart Hand Icon -->
+    <path d="M 28 42 C 28 35, 37 32, 37 39 C 37 32, 46 35, 46 42 C 46 47, 37 50, 37 52 C 37 50, 28 47, 28 42 Z" fill="#10B981" />
+    <text x="68" y="34" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B">MEALS RESCUED</text>
+    <text x="68" y="52" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#065F46">2,450+ kg</text>
+  </g>
+
+  <!-- Floating Stats Card Right: CO2 Mitigated -->
+  <g transform="translate(370, 280)" filter="url(#cardShadow)">
+    <rect width="190" height="74" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+    <rect x="14" y="14" width="46" height="46" rx="10" fill="#FEF3C7" />
+    <!-- Earth / Eco Leaf Icon -->
+    <circle cx="37" cy="37" r="14" fill="#F59E0B" opacity="0.2" />
+    <path d="M 37 28 C 30 34, 33 46, 44 43 C 44 32, 37 28, 37 28 Z" fill="#059669" />
+    <text x="68" y="34" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#64748B">CO2 EMISSIONS CUT</text>
+    <text x="68" y="52" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#047857">5.8 Tons</text>
+  </g>
+
+  <!-- Verified NGO Network Badge -->
+  <g transform="translate(390, 50)" filter="url(#cardShadow)">
+    <rect width="165" height="52" rx="26" fill="#10B981" />
+    <circle cx="28" cy="26" r="14" fill="#FFFFFF" />
+    <!-- Checkmark -->
+    <path d="M 23 26 L 27 30 L 34 22" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="49" y="24" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">100% VERIFIED</text>
+    <text x="49" y="38" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="500" fill="#D1FAE5">NGOs & Food Banks</text>
+  </g>
+</svg>

@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard – FoodShare{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container dashboard-wrapper">
+  <!-- Dashboard User Header -->
+  <div class="dashboard-header">
+    <div class="user-welcome">
+      <h1>Hello, {{ session.get('user_name', 'Eco Hero') }} 👋</h1>
+      <div class="user-badge">
+        <span>Logged in as:</span>
+        <span class="user-role-tag">{{ session.get('user_type', 'Donor') }}</span>
+        <span>• {{ session.get('user_email') }}</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="{{ url_for('donate_food') }}" class="btn btn-primary">
+        ➕ Add New Donation
+      </a>
+      <a href="{{ url_for('find_food') }}" class="btn btn-outline">
+        🔍 Browse Community Food
+      </a>
+    </div>
+  </div>
+
+  <!-- Key Metrics Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-green">📦</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ my_donations|length }}</div>
+        <div class="stat-label">Your Active Listings</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-blue">🍲</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ total_available }}</div>
+        <div class="stat-label">Available Community Meals</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-amber">🤝</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ total_claimed }}</div>
+        <div class="stat-label">Total Rescued / Claimed</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon stat-icon-slate">📊</div>
+      <div class="stat-info">
+        <div class="stat-value">{{ total_system }}</div>
+        <div class="stat-label">Total System Donations</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Donations Management Card -->
+  <div class="dashboard-card">
+    <div class="dashboard-card-header">
+      <h2 class="dashboard-card-title">
+        <span>📋</span> My Surplus Food Listings
+      </h2>
+      <a href="{{ url_for('donate_food') }}" class="btn btn-primary btn-sm">
+        + Post Surplus Food
+      </a>
+    </div>
+
+    {% if my_donations %}
+      <div class="table-responsive">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Food Item & Type</th>
+              <th>Quantity</th>
+              <th>Pickup Location</th>
+              <th>Expiry Date</th>
+              <th>Status</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in my_donations %}
+              <tr>
+                <td>
+                  <div class="item-main-title">{{ item['food_name'] }}</div>
+                  <span class="food-badge {% if 'Cooked' in item['food_type'] %}badge-cooked{% elif 'Bakery' in item['food_type'] %}badge-bakery{% elif 'Fruit' in item['food_type'] %}badge-veggies{% else %}badge-packaged{% endif %}">
+                    {{ item['food_type'] }}
+                  </span>
+                  {% if item['notes'] %}
+                    <div class="item-sub-info" style="margin-top: 0.35rem;">
+                      {{ item['notes']|truncate(60) }}
+                    </div>
+                  {% endif %}
+                </td>
+                <td><strong>{{ item['quantity'] }}</strong></td>
+                <td>
+                  <span style="font-size: 0.85rem; color: var(--text-muted);">
+                    📍 {{ item['pickup_location'] }}
+                  </span>
+                </td>
+                <td>
+                  <span style="font-size: 0.85rem; color: #b45309; font-weight: 600;">
+                    ⏰ {{ item['expiry_date'] }}
+                  </span>
+                </td>
+                <td>
+                  <span class="status-badge {% if item['status'] == 'Available' %}status-available{% else %}status-claimed{% endif %}">
+                    <span class="status-dot"></span>
+                    {{ item['status'] }}
+                  </span>
+                </td>
+                <td style="text-align: right;">
+                  <form action="{{ url_for('delete_donation', donation_id=item['id']) }}" method="POST" class="delete-donation-form" data-food-name="{{ item['food_name'] }}" style="display: inline-block;">
+                    <button type="submit" class="btn btn-danger-outline btn-sm" title="Delete this donation listing">
+                      🗑️ Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon">🍲</div>
+        <h3>You have not posted any food donations yet</h3>
+        <p>Do you have surplus cooked meals, unsold baked goods, or extra groceries? Share hope with someone in need today.</p>
+        <a href="{{ url_for('donate_food') }}" class="btn btn-primary">
+          Post Your First Food Donation
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Available Community Food Section on Dashboard -->
+  <div class="dashboard-card">
+    <div class="dashboard-card-header">
+      <h2 class="dashboard-card-title">
+        <span>🌍</span> Live Community Food Donations
+      </h2>
+      <a href="{{ url_for('find_food') }}" class="btn btn-outline btn-sm">
+        View Full Food Board &rarr;
+      </a>
+    </div>
+
+    <div style="padding: 1.5rem;">
+      <div class="food-grid">
+        {% for donation in community_donations[:4] %}
+          <div class="food-card">
+            <div class="food-card-header">
+              <span class="food-badge {% if 'Cooked' in donation['food_type'] %}badge-cooked{% elif 'Bakery' in donation['food_type'] %}badge-bakery{% elif 'Fruit' in donation['food_type'] %}badge-veggies{% else %}badge-packaged{% endif %}">
+                {{ donation['food_type'] }}
+              </span>
+              <span class="status-badge {% if donation['status'] == 'Available' %}status-available{% else %}status-claimed{% endif %}">
+                <span class="status-dot"></span>
+                {{ donation['status'] }}
+              </span>
+            </div>
+
+            <div class="food-card-body">
+              <h3 class="food-name">{{ donation['food_name'] }}</h3>
+              <p class="food-notes">{{ donation['notes']|truncate(90) }}</p>
+
+              <div class="food-meta">
+                <div class="food-meta-item">
+                  <span>📦</span>
+                  <span><strong>Portions:</strong> {{ donation['quantity'] }}</span>
+                </div>
+                <div class="food-meta-item">
+                  <span>📍</span>
+                  <span><strong>Location:</strong> {{ donation['pickup_location']|truncate(35) }}</span>
+                </div>
+                <div class="food-meta-item">
+                  <span>⏰</span>
+                  <span><strong>Expires:</strong> {{ donation['expiry_date'] }}</span>
+                </div>
+                <div class="food-meta-item">
+                  <span>👤</span>
+                  <span><strong>Donor:</strong> {{ donation['donor_name'] }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="food-card-footer">
+              {% if donation['status'] == 'Available' %}
+                {% if donation['donor_id'] != session.get('user_id') %}
+                  <form action="{{ url_for('claim_food', donation_id=donation['id']) }}" method="POST" style="width: 100%;">
+                    <button type="submit" class="btn btn-primary btn-sm" style="width: 100%;">
+                      🤲 Claim Food
+                    </button>
+                  </form>
+                {% else %}
+                  <span style="font-size: 0.85rem; color: var(--text-muted); text-align: center; width: 100%;">
+                    (Your Listing)
+                  </span>
+                {% endif %}
+              {% else %}
+                <button class="btn btn-secondary btn-sm" disabled style="width: 100%; opacity: 0.7;">
+                  ✓ Claimed
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

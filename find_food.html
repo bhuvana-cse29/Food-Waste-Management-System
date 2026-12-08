@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Find Surplus Food – FoodShare{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+  <!-- Header Title -->
+  <div style="text-align: center; max-width: 650px; margin: 0 auto 2.5rem;">
+    <span class="section-tag">Community Food Exchange</span>
+    <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">
+      Available Surplus Food
+    </h1>
+    <p style="color: var(--text-muted); font-size: 1.05rem;">
+      Browse active food donations listed by generous restaurants, caterers, and individuals ready for pickup and redistribution.
+    </p>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <div class="filter-bar">
+    <form action="{{ url_for('find_food') }}" method="GET" class="filter-form">
+      <!-- Search Input -->
+      <div class="search-input-group">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          name="q" 
+          id="liveSearchInput" 
+          class="search-input" 
+          placeholder="Search food by name, location, or notes..." 
+          value="{{ search_query or '' }}"
+        >
+      </div>
+
+      <!-- Food Type Filter -->
+      <div>
+        <select name="type" id="typeFilterSelect" class="filter-select">
+          <option value="">All Categories</option>
+          <option value="Cooked Meals" {% if selected_type == 'Cooked Meals' %}selected{% endif %}>Cooked Meals</option>
+          <option value="Raw Groceries" {% if selected_type == 'Raw Groceries' %}selected{% endif %}>Raw Groceries</option>
+          <option value="Bakery Items" {% if selected_type == 'Bakery Items' %}selected{% endif %}>Bakery Items</option>
+          <option value="Fruits & Vegetables" {% if selected_type == 'Fruits & Vegetables' %}selected{% endif %}>Fruits & Vegetables</option>
+          <option value="Packaged & Canned" {% if selected_type == 'Packaged & Canned' %}selected{% endif %}>Packaged & Canned</option>
+          <option value="Dairy Products" {% if selected_type == 'Dairy Products' %}selected{% endif %}>Dairy Products</option>
+        </select>
+      </div>
+
+      <!-- Status Filter -->
+      <div>
+        <select name="status" class="filter-select">
+          <option value="Available" {% if selected_status == 'Available' %}selected{% endif %}>Available Only</option>
+          <option value="All" {% if selected_status == 'All' %}selected{% endif %}>All Statuses (Incl. Claimed)</option>
+        </select>
+      </div>
+
+      <!-- Submit / Filter Button -->
+      <button type="submit" class="btn btn-primary">
+        Apply Filters
+      </button>
+
+      {% if search_query or selected_type or (selected_status and selected_status != 'Available') %}
+        <a href="{{ url_for('find_food') }}" class="btn btn-secondary">
+          Reset
+        </a>
+      {% endif %}
+    </form>
+  </div>
+
+  <!-- Results Count Bar -->
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.95rem; color: var(--text-muted);">
+    <div>
+      Showing <strong>{{ donations|length }}</strong> active food listing{{ 's' if donations|length != 1 else '' }}
+      {% if search_query %} for "<em>{{ search_query }}</em>"{% endif %}
+      {% if selected_type %} in <strong>{{ selected_type }}</strong>{% endif %}
+    </div>
+    <div>
+      <a href="{{ url_for('donate_food') }}" class="btn btn-primary btn-sm">
+        + Donate Surplus Food
+      </a>
+    </div>
+  </div>
+
+  <!-- Food Grid Listing -->
+  {% if donations %}
+    <div class="food-grid">
+      {% for donation in donations %}
+        <div class="food-card" 
+             data-food-name="{{ donation['food_name']|lower }}" 
+             data-location="{{ donation['pickup_location']|lower }}" 
+             data-food-type="{{ donation['food_type'] }}" 
+             data-notes="{{ (donation['notes'] or '')|lower }}">
+          
+          <div class="food-card-header">
+            <span class="food-badge {% if 'Cooked' in donation['food_type'] %}badge-cooked{% elif 'Bakery' in donation['food_type'] %}badge-bakery{% elif 'Fruit' in donation['food_type'] %}badge-veggies{% else %}badge-packaged{% endif %}">
+              {{ donation['food_type'] }}
+            </span>
+            <span class="status-badge {% if donation['status'] == 'Available' %}status-available{% else %}status-claimed{% endif %}">
+              <span class="status-dot"></span>
+              {{ donation['status'] }}
+            </span>
+          </div>
+
+          <div class="food-card-body">
+            <h3 class="food-name">{{ donation['food_name'] }}</h3>
+            {% if donation['notes'] %}
+              <p class="food-notes">{{ donation['notes'] }}</p>
+            {% else %}
+              <p class="food-notes" style="font-style: italic; color: var(--text-light);">No additional handling notes specified.</p>
+            {% endif %}
+
+            <div class="food-meta">
+              <div class="food-meta-item">
+                <span>📦</span>
+                <span><strong>Quantity:</strong> {{ donation['quantity'] }}</span>
+              </div>
+              <div class="food-meta-item">
+                <span>📍</span>
+                <span><strong>Pickup:</strong> {{ donation['pickup_location'] }}</span>
+              </div>
+              <div class="food-meta-item">
+                <span>⏰</span>
+                <span><strong>Valid Until:</strong> {{ donation['expiry_date'] }}</span>
+              </div>
+              <div class="food-meta-item">
+                <span>👤</span>
+                <span><strong>Donor:</strong> {{ donation['donor_name'] }}</span>
+              </div>
+              {% if donation['contact_phone'] %}
+                <div class="food-meta-item">
+                  <span>📞</span>
+                  <span><strong>Contact:</strong> {{ donation['contact_phone'] }}</span>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="food-card-footer">
+            {% if donation['status'] == 'Available' %}
+              {% if session.get('user_id') %}
+                {% if donation['donor_id'] == session.get('user_id') %}
+                  <span style="font-size: 0.85rem; color: var(--text-muted); text-align: center; width: 100%;">
+                    (Your Active Listing)
+                  </span>
+                {% else %}
+                  <form action="{{ url_for('claim_food', donation_id=donation['id']) }}" method="POST" style="width: 100%;">
+                    <button type="submit" class="btn btn-primary btn-sm" style="width: 100%;">
+                      🤲 Claim & Request Pickup
+                    </button>
+                  </form>
+                {% endif %}
+              {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline btn-sm" style="width: 100%;">
+                  Sign In to Claim
+                </a>
+              {% endif %}
+            {% else %}
+              <button class="btn btn-secondary btn-sm" disabled style="width: 100%; opacity: 0.7;">
+                ✓ Already Claimed
+              </button>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state" style="background: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No food donations match your criteria</h3>
+      <p>Try clearing your search terms or changing category filters to see more available community donations.</p>
+      <a href="{{ url_for('find_food') }}" class="btn btn-secondary">
+        Reset All Filters
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
