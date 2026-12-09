@@ -1,1 +1,0 @@
--- Database schema for Food Waste Management System
