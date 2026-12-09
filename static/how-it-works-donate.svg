@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <circle cx="60" cy="60" r="54" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2" />
+  <!-- Smartphone / Food Box Listing -->
+  <rect x="42" y="28" width="36" height="64" rx="6" fill="#065F46" />
+  <rect x="45" y="34" width="30" height="50" rx="3" fill="#FFFFFF" />
+  <!-- Screen items -->
+  <rect x="49" y="40" width="22" height="18" rx="3" fill="#D1FAE5" />
+  <circle cx="60" cy="49" r="5" fill="#10B981" />
+  <!-- Plus icon -->
+  <line x1="53" y1="64" x2="67" y2="64" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+  <line x1="53" y1="70" x2="63" y2="70" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <line x1="53" y1="76" x2="60" y2="76" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <!-- Step circle badge -->
+  <circle cx="86" cy="32" r="14" fill="#10B981" />
+  <text x="86" y="37" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+</svg>
