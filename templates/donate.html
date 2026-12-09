@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Donate Surplus Food – FoodShare{% endblock %}
+
+{% block content %}
+<div class="container container-narrow" style="padding-top: 2.5rem; padding-bottom: 3.5rem;">
+  <div class="form-card">
+    <div class="form-header">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🍲</div>
+      <h1>Donate Surplus Food</h1>
+      <p>Fill out the details below to make your surplus food available for immediate pickup by community shelters and NGOs.</p>
+    </div>
+
+    <!-- Donation Form -->
+    <form action="{{ url_for('donate_food') }}" method="POST" id="donationForm">
+      <!-- Food Item Name -->
+      <div class="form-group">
+        <label for="food_name" class="form-label">Food Item Name <span class="required">*</span></label>
+        <input 
+          type="text" 
+          name="food_name" 
+          id="food_name" 
+          class="form-control" 
+          placeholder="e.g. Fresh Vegetable Biryani, Bread Loaves, Farm Apples" 
+          value="{{ food_name or '' }}" 
+          required
+        >
+        <small class="form-hint">Provide a clear description of the edible food item.</small>
+      </div>
+
+      <!-- Quantity & Food Type Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quantity" class="form-label">Quantity / Portions <span class="required">*</span></label>
+          <input 
+            type="text" 
+            name="quantity" 
+            id="quantity" 
+            class="form-control" 
+            placeholder="e.g. 30 Meals, 15 kg, 25 Packets" 
+            value="{{ quantity or '' }}" 
+            required
+          >
+          <small class="form-hint">Specify number of meals or weight in kg.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="food_type" class="form-label">Food Category <span class="required">*</span></label>
+          <select name="food_type" id="food_type" class="form-control" required>
+            <option value="Cooked Meals" {% if food_type == 'Cooked Meals' %}selected{% endif %}>Cooked Meals (Ready to Eat)</option>
+            <option value="Raw Groceries" {% if food_type == 'Raw Groceries' %}selected{% endif %}>Raw Groceries (Rice, Dal, Flour)</option>
+            <option value="Bakery Items" {% if food_type == 'Bakery Items' %}selected{% endif %}>Bakery Items (Bread, Buns, Pastries)</option>
+            <option value="Fruits & Vegetables" {% if food_type == 'Fruits & Vegetables' %}selected{% endif %}>Fresh Fruits & Vegetables</option>
+            <option value="Packaged & Canned" {% if food_type == 'Packaged & Canned' %}selected{% endif %}>Packaged & Canned Goods</option>
+            <option value="Dairy Products" {% if food_type == 'Dairy Products' %}selected{% endif %}>Dairy Products (Milk, Curd, Paneer)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Expiry Date & Time + Contact Phone Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiry_date" class="form-label">Best Before / Expiry Time <span class="required">*</span></label>
+          <input 
+            type="datetime-local" 
+            name="expiry_date" 
+            id="expiry_date" 
+            class="form-control" 
+            value="{{ expiry_date or '' }}" 
+            required
+          >
+          <small class="form-hint">Safe consumption deadline for recipients.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="contact_phone" class="form-label">Pickup Coordinator Contact Phone</label>
+          <input 
+            type="tel" 
+            name="contact_phone" 
+            id="contact_phone" 
+            class="form-control" 
+            placeholder="+91 98765 43210" 
+            value="{{ contact_phone or session.get('user_phone', '') }}"
+          >
+        </div>
+      </div>
+
+      <!-- Pickup Location -->
+      <div class="form-group">
+        <label for="pickup_location" class="form-label">Pickup Location Address <span class="required">*</span></label>
+        <input 
+          type="text" 
+          name="pickup_location" 
+          id="pickup_location" 
+          class="form-control" 
+          placeholder="e.g. Green Leaf Bistro, 4th Block, Koramangala, Bengaluru" 
+          value="{{ pickup_location or '' }}" 
+          required
+        >
+        <small class="form-hint">Street address or landmark where volunteer/NGO can collect the food.</small>
+      </div>
+
+      <!-- Additional Notes / Dietary Info -->
+      <div class="form-group">
+        <label for="notes" class="form-label">Handling & Preparation Notes</label>
+        <textarea 
+          name="notes" 
+          id="notes" 
+          class="form-control" 
+          rows="3" 
+          placeholder="e.g. Packed hot in insulated containers. Pure vegetarian. Prepared at 1:30 PM for a private event."
+        >{{ notes or '' }}</textarea>
+        <small class="form-hint">Include details like vegetarian/non-vegetarian, allergen notices, or packaging info.</small>
+      </div>
+
+      <!-- Submission Actions -->
+      <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+        <button type="submit" class="btn btn-primary btn-lg" style="flex: 1;">
+          🚀 Publish Food Donation
+        </button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

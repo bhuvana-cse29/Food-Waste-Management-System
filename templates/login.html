@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In – FoodShare{% endblock %}
+
+{% block content %}
+<div class="container container-narrow">
+  <div class="auth-wrapper">
+    <div class="form-card">
+      <div class="form-header">
+        <h1>Welcome Back</h1>
+        <p>Log in to manage your food donations or claim surplus meals.</p>
+      </div>
+
+      <!-- Quick Demo Credentials Callout -->
+      <div style="background-color: var(--primary-subtle); border: 1px solid var(--primary-border); border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: #065f46;">
+        <strong>💡 SE Lab Demo Quick Logins:</strong>
+        <div style="margin-top: 0.25rem;">
+          • Donor: <code>donor@foodshare.org</code> | Password: <code>password123</code><br>
+          • NGO / Receiver: <code>ngo@foodshare.org</code> | Password: <code>password123</code>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form action="{{ url_for('login') }}" method="POST" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+          <input 
+            type="email" 
+            name="email" 
+            id="email" 
+            class="form-control" 
+            placeholder="you@example.com" 
+            value="{{ email or '' }}" 
+            required 
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+            <label for="password" class="form-label" style="margin-bottom: 0;">Password <span class="required">*</span></label>
+          </div>
+          <input 
+            type="password" 
+            name="password" 
+            id="password" 
+            class="form-control" 
+            placeholder="Enter your password" 
+            required 
+            autocomplete="current-password"
+          >
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 0.5rem;">
+          Sign In to Account
+        </button>
+      </form>
+
+      <div class="form-footer">
+        Don't have an account yet? 
+        <a href="{{ url_for('register') }}" style="font-weight: 600;">Register here</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
