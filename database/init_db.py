@@ -37,12 +37,12 @@ def init_db(force_reseed=False):
         
         # 1. Sample Users (password: password123)
         sample_password_hash = generate_password_hash("password123")
-        users_data = [
-            ("Green Leaf Bistro (Ananya)", "donor@foodshare.org", "+91 98765 43210", "Donor", sample_password_hash),
-            ("Hope Foundation NGO (Rahul)", "ngo@foodshare.org", "+91 98111 22334", "Receiver / NGO", sample_password_hash),
-            ("Bhuvana K.", "bhuwana@foodshare.org", "+91 98450 12345", "Donor", sample_password_hash),
-            ("Sunrise Bakery (Chef Vikram)", "bakery@foodshare.org", "+91 99000 88776", "Donor", sample_password_hash),
-        ]
+        users_data = users_data = [
+    ("Green Leaf Bistro", "donor@example.com", "0000000000", "Donor", sample_password_hash),
+    ("Hope Foundation NGO", "ngo@example.com", "0000000000", "Receiver / NGO", sample_password_hash),
+    ("Community Donor", "community@example.com", "0000000000", "Donor", sample_password_hash),
+    ("Sunrise Bakery", "bakery@example.com", "0000000000", "Donor", sample_password_hash),
+]
         
         cursor.executemany("""
             INSERT INTO users (name, email, phone, user_type, password_hash)
