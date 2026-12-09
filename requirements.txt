@@ -1,0 +1,4 @@
+# FoodShare - Food Waste Management System
+# Dependencies for Python Flask application
+Flask>=3.0.0
+Werkzeug>=3.0.0
