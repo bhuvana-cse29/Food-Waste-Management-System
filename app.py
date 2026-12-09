@@ -28,7 +28,7 @@ from database.init_db import init_db, DB_PATH
 
 # Initialize Flask application
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "foodshare-se-lab-secret-key-2026")
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 app.config["DATABASE"] = DB_PATH
 
 
